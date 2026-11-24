@@ -1164,7 +1164,6 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 										},
 									},
 									{
-										ref: oh6J8gzzD2,
 										target: {
 											opacity: 1,
 											rotate: 0,
@@ -1178,7 +1177,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 										},
 									},
 								]}
-								__framer__transformTrigger={"onScrollTarget"}
+								__framer__transformTrigger={"onInView"}
 								__framer__transformViewportThreshold={1}
 								__perspectiveFX={false}
 								__smartComponentFX={true}

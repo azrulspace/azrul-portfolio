@@ -21,7 +21,8 @@ function useBreakpoint() {
 }
 function Exported({ spec, style }) {
   const Component = components[spec.component]
-  return <Component {...spec.props} style={{ width: '100%', minWidth: 0, maxWidth: '100%', height: spec.height, ...style }} />
+  const height = style?.height ?? (spec.component === 'header-section' ? undefined : (spec.height === 'auto' ? undefined : spec.height))
+  return <Component {...spec.props} style={{ width: '100%', minWidth: 0, maxWidth: '100%', ...(height ? { height } : {}), ...style }} />
 }
 function Page({ page, breakpoint, path }) {
   const current = page.breakpoints[breakpoint]
@@ -41,7 +42,7 @@ function Page({ page, breakpoint, path }) {
     <SmoothScroll intensity={12} />
     {path === '/' && <div className="header-blur" />}
     <header className={`site-header ${isProject ? 'case-header' : ''}`} style={{ top: current.headerTop }}>
-      <Exported spec={current.header} style={{ height: isProject ? '80px' : 'auto' }} />
+      <Exported spec={current.header} style={{ height: isProject ? '80px' : undefined }} />
     </header>
     <main id="main" className={isProject ? 'case-study' : ''}>
       {current.sections.map((section) => <React.Fragment key={section.sourceId}>

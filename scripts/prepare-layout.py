@@ -39,6 +39,6 @@ for p in pages:
   overlays=[n for n in nodes if n.get('name')=='Content Navigation' and n.get('visible',True) and n.get('children')]
   panel=spec(overlays[0]['children'][0]) if overlays else None
   if panel:panel.update(width=overlays[0]['width'],top=overlays[0]['top'],right=overlays[0].get('right','20px'))
-  variants[b['name']]={'sections':sections,'header':spec(header),'headerTop':header.get('top','0px'),'panel':panel}
+  variants[b['name']]={'sections':sections,'header':spec(header),'headerTop':'20px' if header.get('component')=='HVzOtNFzm' else header.get('top','0px'),'panel':panel}
  result[p['path']]={'background':p['children'][0].get('fill','#fafafa'),'breakpoints':variants}
 Path('src/framer-layout.json').write_text(json.dumps(result,indent=2)+'\n')
