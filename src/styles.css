@@ -4,7 +4,8 @@ body { margin: 0; background: #fafafa; color: #181d27; font-family: 'Geist', Ari
 main { width: 100%; max-width: 1440px; margin-inline: auto; }
 .portfolio-section { width: 100%; min-width: 0; position: relative; scroll-margin-top: 110px; }
 .site-header { position: fixed; z-index: 10; width: 100%; max-width: 1200px; left: 50%; transform: translateX(-50%); }
-.case-header { max-width: 1440px; }
+.case-header { max-width: none; }
+.case-header > .framer-BODuI.framer-9td2hc { box-sizing: border-box; padding-inline: max(20px, calc((100% - 1140px) / 2)); }
 .header-blur { position: fixed; inset: 0 0 auto; height: 100px; z-index: 9; pointer-events: none; backdrop-filter: blur(5px); background: linear-gradient(#fafafa, #fafafa00); mask-image: linear-gradient(#000, transparent); }
 .case-panel { position: fixed; z-index: 8; }
 .case-body [id] { scroll-margin-top: 100px; }

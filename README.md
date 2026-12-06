@@ -24,7 +24,7 @@ npm run preview
 - Home: Hero → Dribbble shots → Why Me → Featured Works → Difference → Blogs → FAQ → Testimonials → DesignLagi → Footer.
 - Works: Works Hero (including its gallery) → five featured projects → Blogs → Testimonials → Footer.
 - About: About Hero → Short Story → What I Do → Integration Tools → Contact → Footer.
-- Vibe: full-height Coming Soon with fixed navigation; no footer or contact section.
+- Vibe (`/vibe`): shared site navigation, project index, and footer. The Ledgerly case study is at `/vibe/ledgerly`, with an interactive sample-data demo at `/vibe/ledgerly/demo`. Select **Total expenses** to open Transactions with **Expense** active.
 - Nurri, HastyHire, Agenticas, Eduqat AI Course, Eduqat Assignment: fixed case-study header → corresponding hero → full case-study body → back-to-top → Footer. Tablet/phone use the source's floating content panel.
 
 All nine original URLs are retained. Desktop begins at 1440px, tablet at 810px, and phone below 810px. Native exported variants are selected directly, avoiding the export wrapper's different 768/1200px breakpoints. Original fonts, imagery, content, and internal component layouts are preserved.
@@ -36,6 +36,7 @@ All nine original URLs are retained. Desktop begins at 1440px, tablet at 810px, 
 - `src/framer-layout.json`: generated page composition consumed by the app.
 - `src/pages.js`: page titles.
 - `src/App.jsx`: page renderer, fixed headers, responsive selection, original Smooth Scroll component and floating case-study panels.
+- `src/vibe/`: Vibe pages, shared project content, and Ledgerly demo. The screen images in `public/images/ledgerly/` are captures of the demo.
 - `src/links.js`: restores section destinations dropped by Unframer and matches case-study menu labels to real headings.
 - `src/styles.css`: page-level layout only.
 
@@ -52,7 +53,7 @@ npm run build
 
 The original export remains in `framer/`. `framer-extra/` is generated from the versioned URLs in `unframer.config.json`: the correct Eduqat case-study component (`wP_zHj5gc`, not the empty similarly named `lBwfwUsZI`) and the original Smooth Scroll component. Agenticas uses `content-details-hastyhire-2`, matching the component actually placed on that Framer page.
 
-Do not hand-edit generated export files. When the extra components change in Framer, refresh their versioned URLs from Framer before exporting. Reopen the React Export plugin when changing its component selection, pages or breakpoints.
+Keep generated exports as-is except for the optional `copy` and `action` props in `framer/hero-section-works.jsx`, which let Vibe reuse the Works hero. Preserve those props when refreshing that export. When the extra components change in Framer, refresh their versioned URLs from Framer before exporting. Reopen the React Export plugin when changing its component selection, pages or breakpoints.
 
 ## Verification and remaining review
 

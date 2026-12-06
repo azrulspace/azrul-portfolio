@@ -20,6 +20,10 @@
  * height?: any
  * layoutId?: string
  * variant?: 'Desktop' | 'Tablet' | 'Phone' // Variant
+ * copy?: { subject?: string, label?: string, title?: string, description?: string }
+ * showBadge?: boolean
+ * action?: React.ReactNode
+ * gallery?: React.ReactNode
 }} Props
 
  */
@@ -264,6 +268,10 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 		className: className3,
 		layoutId,
 		variant,
+		copy,
+		showBadge = true,
+		action,
+		gallery,
 		...restProps
 	} = getProps(props);
 	const {
@@ -419,7 +427,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 								gestureVariant,
 							)}
 						>
-							<MotionDivWithFXWithOptimizedAppearEffect
+							{showBadge && <MotionDivWithFXWithOptimizedAppearEffect
 								suppressHydrationWarning={true}
 								__perspectiveFX={false}
 								__smartComponentFX={true}
@@ -574,7 +582,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 															"var(--extracted-r6o4lv, rgb(77, 77, 77))",
 													}}
 												>
-													{"Product Design"}
+													{copy?.subject ?? "Product Design"}
 												</motion.p>
 											</React.Fragment>
 										</RichText>
@@ -631,7 +639,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 																		"var(--extracted-r6o4lv, rgb(77, 77, 77))",
 																}}
 															>
-																{"A Product Designer"}
+																{copy?.label ?? "A Product Designer"}
 															</motion.p>
 														</React.Fragment>
 													),
@@ -658,7 +666,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 														"var(--extracted-r6o4lv, var(--token-15c170aa-ea3b-4109-a3cd-d71df598b1c0, rgb(85, 83, 255)))",
 												}}
 											>
-												{"Real Projects"}
+												{copy?.label ?? "Real Projects"}
 											</motion.p>
 										</React.Fragment>
 									</RichText>
@@ -701,7 +709,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 										borderTopRightRadius: 100,
 									}}
 								/>
-							</MotionDivWithFXWithOptimizedAppearEffect>
+							</MotionDivWithFXWithOptimizedAppearEffect>}
 							<motion.div
 								suppressHydrationWarning={true}
 								className={"framer-1jnrxg9"}
@@ -759,7 +767,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 													"--framer-text-alignment": "center",
 												}}
 											>
-												{"Selected Work, Built to Solve Real Problems"}
+												{copy?.title ?? "Selected Work, Built to Solve Real Problems"}
 											</motion.h1>
 										</React.Fragment>
 									</RichTextWithFXWithOptimizedAppearEffect>
@@ -800,11 +808,12 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 												}}
 											>
 												{
-													"A collection of case studies where every decision starts with the problem, not the pixels. From research to execution."
+													copy?.description ?? "A collection of case studies where every decision starts with the problem, not the pixels. From research to execution."
 												}
 											</motion.p>
 										</React.Fragment>
 									</RichTextWithFXWithOptimizedAppearEffect>
+									{action}
 								</motion.div>
 							</motion.div>
 						</motion.div>
@@ -814,13 +823,13 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 							__smartComponentFX={true}
 							__targetOpacity={1}
 							animate={animation6}
-							className={"framer-1fcp2r6"}
+							className={gallery ? "framer-1fcp2r6 hero-gallery-custom" : "framer-1fcp2r6"}
 							data-framer-appear-id={"1fcp2r6"}
 							data-framer-name={"Dribbble Shot Section"}
-							initial={animation3}
+							initial={gallery ? false : animation3}
 							layoutDependency={layoutDependency}
 							layoutId={"Zs9AcYYQ_"}
-							optimized={true}
+							optimized={!gallery}
 							{...addPropertyOverrides(
 								{
 									XmP71BRkr: {
@@ -904,7 +913,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 								/>
 								<motion.div
 									suppressHydrationWarning={true}
-									className={"framer-nuanvf"}
+									className={"framer-nuanvf hero-gallery-rule"}
 									data-framer-name={"Line"}
 									layoutDependency={layoutDependency}
 									layoutId={"S_8YB9bqh"}
@@ -915,7 +924,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 								/>
 								<motion.div
 									suppressHydrationWarning={true}
-									className={"framer-12x9v1"}
+									className={"framer-12x9v1 hero-gallery-rule"}
 									data-framer-name={"Line"}
 									layoutDependency={layoutDependency}
 									layoutId={"dfAt762VV"}
@@ -946,7 +955,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 										boxShadow: "1px 0px 0px 0px rgb(255, 255, 255)",
 									}}
 								/>
-								<motion.div
+								{gallery ?? <motion.div
 									suppressHydrationWarning={true}
 									className={"framer-6jgcdp"}
 									data-framer-name={"UI Ticker Section"}
@@ -1834,7 +1843,7 @@ var Component = /* @__PURE__ */ React.forwardRef(function (props, ref) {
 											</motion.div>
 										</TickerItem>
 									</MotionDivWithTickerFX>
-								</motion.div>
+								</motion.div>}
 								<motion.div
 									suppressHydrationWarning={true}
 									className={"framer-1ih4hbs"}
